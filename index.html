@@ -355,7 +355,7 @@ const bars=seeds(w.id,6).map((h,i)=>`<rect x="${2+i*4.300}" y="${14-h/7}" width=
 return `<span class=tile><svg viewBox="0 0 28 28" aria-hidden=true>${b||(w.src==='audio'?bars:txt)}</svg></span>`}
 /* Test recording, only in the GitHub Pages copy (SHEET is empty everywhere else). It keeps which screens open and what is tapped, plus comments.
 Never what someone types in the app: no words, notes, prayers, searches or names. A new button value is left out unless it's listed in RV. */
-const SHEET='',HKEY='mpw1-h';
+const SHEET='https://script.google.com/macros/s/AKfycbzyJ3Dn6kCNfukFoMVMnI53zeje8lddI5G_HzTA4pPgDmUOTdgS2HukdZUhGY4aT3F7/exec',HKEY='mpw1-h';
 let H=null,HT=0;if(SHEET)try{H=JSON.parse(localStorage.getItem(HKEY)||'null')}catch(e){}
 const RV=['setst','disc','partset','seg','remf','wf','edk','wrk','whk','ntk','sortset','sect','sepick','permset','imp','drv','dupok','longm','aiok','buy'];
 const RS={sid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),at:Date.now(),ev:[],path:[],cm:[],more:0};
