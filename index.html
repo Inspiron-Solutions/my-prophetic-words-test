@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-look="color"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>My Prophetic Words prototype</title>
-<meta name="claude:search" content="A clickable phone app prototype for a Christian app that gathers, prays into and follows prophetic words. Tap through 66 screens: record, import, reflect, pray, respond, search and see a word's story. Gray on purpose, shown in a phone frame on a laptop and full screen on a phone. The sample words are made up, except one published example.">
+<meta name="claude:search" content="A clickable phone app prototype for a Christian app that gathers, prays into and follows prophetic words. Tap through 66 screens: record, import, reflect, pray, respond, search and see a word's story. Two looks to compare: warm paper and indigo with a soft serif for the words, or the plain gray test build. Shown in a phone frame on a laptop and full screen on a phone. The sample words are made up, except one published example.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: a gray-box test build, plain on purpose
-   IDEA a real iPhone app drawn as a wireframe; it tests how the app works, not how it looks
+/* VOICE everyday: a test build of the real app, quiet and warm
+   IDEA design A from design/visual: warm paper, indigo for what you tap, gold only where light falls
    PICTURE the phone itself, full height and working
-   COLOR grays only: ground, ink, one dark gray for the main action, and red only for actions that delete
-   TYPE system UI for the interface, system serif for the words people spoke
-   LAYOUT laptop: phone in the middle, test panel beside it; phone: the app fills the screen */
-:root{color-scheme:light dark;--uf:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;--vf:"New York",ui-serif,Georgia,serif;--page:light-dark(#cfcfcf,#090909);--bg:light-dark(#fff,#151515);--soft:light-dark(#f2f2f2,#212121);--ink:light-dark(#1b1b1b,#ececec);--muted:light-dark(#5f5f5f,#a6a6a6);--line:light-dark(#d3d3d3,#383838);--ctl:light-dark(#858585,#7a7a7a);--pri:light-dark(#2a2a2a,#e9e9e9);--onpri:light-dark(#fff,#121212);--tint:light-dark(#e6e6e6,#2c2c2c);--hero:light-dark(#f2f2f2,#212121);--rec:light-dark(#c62828,#ff6b6b);--blue:var(--ink);--gold:var(--ink);--green:var(--ink);--shade:rgba(0,0,0,.45)}
+   COLOR paper and indigo-black grounds, indigo for actions, gold for highlights and Unfolding, green for Fulfilled, red for recording and deleting
+   TYPE system UI (SF Pro) for the interface; Fraunces, softened, for the words people spoke and big titles
+   LAYOUT laptop: phone in the middle, test panel beside it; phone: the app fills the screen
+   GRAY the old gray-box look is kept: html[data-look=gray] swaps the tokens back, at the end of this file */
+:root{color-scheme:light dark;--uf:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;--vf:"Fraunces","New York",ui-serif,Georgia,serif;--page:light-dark(#e4ded3,#08080d);--bg:light-dark(#faf8f4,#13131c);--soft:light-dark(#f2eee6,#1d1d2a);--ink:light-dark(#1e1c2a,#edebf3);--muted:light-dark(#6a6677,#a29fb3);--line:light-dark(#e3ddd1,#2d2c3d);--ctl:light-dark(#aaa397,#57556b);--pri:light-dark(#3a3d9e,#a3a7f4);--onpri:light-dark(#fff,#15152a);--tint:light-dark(#ebeaf5,#25264a);--hero:radial-gradient(110% 90% at 100% 0%,var(--glow),transparent 62%),var(--soft);--glow:light-dark(rgba(233,183,80,.3),rgba(226,182,95,.16));--rec:light-dark(#c0392b,#ff6a52);--blue:var(--pri);--gold:light-dark(#c4922f,#e2b65f);--gtx:light-dark(#7a560f,#e2b65f);--hl:light-dark(#f6e4b6,rgba(226,182,95,.24));--green:light-dark(#4c7a3c,#8fc07c);--night:radial-gradient(70% 40% at 50% 46%,rgba(255,246,220,.2),transparent 70%),linear-gradient(170deg,#161842,#262a78);--shade:rgba(10,10,30,.5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 #bar{display:none}
-body{margin:0;background:var(--page);color:var(--ink);font:17px/1.45 var(--uf);overflow:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.45 var(--uf);font-variation-settings:"SOFT" 100,"WONK" 0;overflow:hidden;-webkit-text-size-adjust:100%}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
@@ -39,7 +42,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .ib{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ink);border-radius:22px}
 .ib.on{color:var(--pri)}.ib.on .ico{fill:currentColor}
 .hd{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px}
-h1.big{font-size:32px;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1.big{font-family:var(--vf);font-weight:500;font-size:32px;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
 h2.sec{font-size:22px;margin:24px 0 8px}
 p{margin:0 0 8px}
 .small{font-size:15px;color:var(--muted)}
@@ -61,12 +64,15 @@ p{margin:0 0 8px}
 .row>.ico{color:var(--muted)}
 .tile{width:46px;height:46px;border-radius:13px;background:var(--tint);color:var(--pri);display:grid;place-items:center;flex:none}
 .tile svg{width:28px;height:28px}
-.st{font-size:15px;font-weight:600;white-space:nowrap;color:var(--pri)}
-.st.p{color:var(--blue)}.st.u{color:var(--gold)}.st.f{color:var(--green)}
+/* Where a word is: a dot and a word, so colour is never the only sign. New and Not for me are rings. */
+.st{--c:var(--muted);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--c);flex:none}
+.st.p{--c:var(--blue)}.st.u{--c:var(--gold)}.st.f{--c:var(--green)}.st.p::before,.st.u::before,.st.f::before,.st.s::before{background:var(--c)}
+.st:has(svg){color:var(--green)}.st:has(svg)::before{display:none}
 button.st{border:1px solid currentColor;background:none;border-radius:99px;padding:0 16px;min-height:44px}
-.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--tint);color:var(--pri);border-radius:7px;padding:0px 8px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--tint);color:var(--pri);border-radius:7px;padding:0px 8px}.tag.fav{background:var(--hl);color:var(--gtx)}
 .box{background:var(--soft);border-radius:16px;padding:16px;margin:12px 0}.box>b{display:block}
-.hero{background:var(--hero);color:var(--ink);border:1px solid var(--line)!important;border-radius:22px;padding:16px;margin:8px 0 16px;display:block;width:100%;border:0;text-align:left;overflow:hidden}
+.hero{background:var(--hero);color:var(--ink);border:0!important;border-radius:22px;padding:16px;margin:8px 0 16px;display:block;width:100%;border:0;text-align:left;overflow:hidden}
 .hero .lab{font-size:15px;color:var(--muted)}
 .hero .w{font-size:24px;line-height:1.36;margin:8px 0 16px}
 .hero .by{font-size:15px;margin-bottom:16px}
@@ -89,7 +95,7 @@ textarea.page{border:0;padding:0;min-height:300px;font-family:var(--vf);font-siz
 label.f{font-size:15px;color:var(--muted);display:block}
 .trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 8px;border-top:1px solid var(--line);background:var(--bg)}
 .trip button{position:relative;border:0;background:var(--tint);color:var(--pri);border-radius:14px;min-height:54px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:8px 4px}
-.trip small{font-size:13px;font-weight:400;opacity:.75;margin-top:4px}
+.trip small{font-size:13px;font-weight:400;margin-top:4px}
 .trip button.sg{background:var(--pri);color:var(--onpri)}
 .trip .dn{margin-right:4px;font-weight:700}
 .foot{padding:8px 16px 12px;border-top:1px solid var(--line);background:var(--bg)}
@@ -98,7 +104,7 @@ label.f{font-size:15px;color:var(--muted);display:block}
 .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--muted);min-height:48px;justify-content:flex-end}
 .tabs button[aria-current=page]{color:var(--pri);font-weight:600}
 .tabs .recb{color:var(--ink)}
-.tabs .recb i{width:52px;height:52px;margin-top:-24px;border-radius:26px;background:var(--pri);border:4px solid var(--bg);outline:2px solid var(--pri);outline-offset:-2px}
+.tabs .recb i{width:52px;height:52px;margin-top:-24px;border-radius:26px;background:var(--rec);border:4px solid var(--bg);outline:2px solid var(--rec);outline-offset:-2px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin:8px 0 8px}
 .seg button{border:0;background:none;border-radius:9px;min-height:44px;font-size:15px}
 .seg button.on{background:var(--pri);color:var(--onpri);font-weight:600}
@@ -110,21 +116,23 @@ label.f{font-size:15px;color:var(--muted);display:block}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);transition:width .4s}
 .line{display:block;width:100%;border:0;background:none;text-align:left;font-family:var(--vf);font-size:19px;line-height:1.5;padding:8px;margin:0 -8px;border-radius:8px}
 .line.now{background:var(--tint)}
-.line.hl{text-decoration:underline;text-decoration-color:var(--pri);text-decoration-thickness:3px;text-underline-offset:5px}
+.line.hl{background:var(--hl)}.line.hl.now{box-shadow:inset 3px 0 0 var(--pri)}
 .line.out{opacity:.35}
 .sect{margin:24px 0 0}
 #ov{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
 #ov[hidden],#toast[hidden]{display:none}
 .shade{position:absolute;inset:0;background:var(--shade);border:0}
-.sheet{position:relative;background:light-dark(#fff,#1e1e1e);border-radius:24px 24px 0 0;padding:8px 16px 16px;max-height:88%;overflow-y:auto}
+.sheet{position:relative;background:light-dark(#faf8f4,#1d1d2a);border-radius:24px 24px 0 0;padding:8px 16px 16px;max-height:88%;overflow-y:auto}
 .sheet h3{font-size:22px;margin:8px 0 8px;line-height:1.25}
 .grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
 #toast{position:absolute;left:14px;right:14px;bottom:92px;z-index:30;background:var(--pri);color:var(--onpri);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;font-size:15px}
 #toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline}
-.dark{background:#1b1b1b;color:#fff;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 24px 32px;text-align:center}
+/* Recording: the one screen that looks like the icon, deep indigo with its light behind the sound */
+.dark{background:var(--night);color:#f4f1ff;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 24px 32px;text-align:center}
 .dark .time{font-size:64px;font-weight:300;font-variant-numeric:tabular-nums}
+.dark:has(.pad){background:#1c1c1e}
 .stopb{width:88px;height:88px;border-radius:44px;border:4px solid #fff;background:none;display:grid;place-items:center}
-.stopb i{width:36px;height:36px;border-radius:8px;background:#fff}
+.stopb i{width:36px;height:36px;border-radius:8px;background:#ff6a52}
 .lockw{background:#3a3a3a;color:#fff;flex:1;display:flex;flex-direction:column;align-items:center;padding:32px 16px 24px;text-align:center}
 .lockw .clock{font-size:82px;font-weight:500;line-height:1;margin:4px 0 8px}
 .lockw .ws{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:16px;padding:12px 16px;text-align:left;width:100%;margin:8px 0}
@@ -136,7 +144,7 @@ label.f{font-size:15px;color:var(--muted);display:block}
 mark{background:var(--tint);color:var(--pri);border-radius:4px;padding:0 4px}
 .pic{height:88px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--pri);margin:8px 0}
 .welc{flex:1;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);padding:24px 24px 16px;overflow-y:auto}
-.welc{text-align:center}.welc h1{font:700 32px/1.15 var(--uf);margin:0 0 8px;text-wrap:balance}.welc .wl{font-size:17px;color:var(--muted);max-width:300px;margin:0 auto}.logo{width:96px;height:96px;border-radius:22px;border:2px dashed var(--line);background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:15px;margin:0 auto 16px}
+.welc{text-align:center}.welc h1{font:500 32px/1.15 var(--vf);margin:0 0 8px;text-wrap:balance}.welc .wl{font-size:17px;color:var(--muted);max-width:300px;margin:0 auto}.logo{width:96px;height:96px;margin:0 auto 16px;display:block}
 .welc .wave i{opacity:.75}
 .welc .btn{margin:16px 0 4px}
 .welc .lk{border:0;background:none;color:var(--ink);text-decoration:underline;min-height:44px;width:100%;font-size:15px}
@@ -172,7 +180,7 @@ p.f{font-size:15px;color:var(--ink);font-weight:600}p.f .small{font-weight:400}
 .sech>.ico:last-child{flex:none}
 .sortb{display:flex;align-items:center;justify-content:space-between;margin:4px 0 0}.sortb button{display:flex;align-items:center;gap:4px;border:0;background:none;font-size:15px;font-weight:600;min-height:44px;padding:0}.sortb .ico{width:16px;height:16px;transform:rotate(90deg)}
 .how{margin:0 0 8px;padding-left:24px}.how li{margin:0 0 8px;padding-left:4px}
-.plan.best{border:2px solid var(--ink,currentColor)}
+.plan.best{border:2px solid var(--pri)}
 .pers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}.per{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:44px;padding:12px;border:1px solid var(--ctl);border-radius:14px;background:var(--bg);text-align:left}.per b{font-size:17px;line-height:1.25}.per.on{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:var(--soft)}.pers+.btn.pri{margin-top:12px}
 
 /* Today: the card fits its word, so the actions sit right under it */
@@ -194,10 +202,10 @@ p.f{font-size:15px;color:var(--ink);font-weight:600}p.f .small{font-weight:400}
 .lvs{border:0;background:var(--soft);border-radius:12px;padding:4px 16px;font-size:15px;margin:0 0 8px}.lvs .g{flex:1}
 .wtxt{margin:0 0 16px}.wtxt .w{margin:0 0 12px;border-radius:8px}.wtxt .w.now{background:var(--tint)}.wtxt .inl{font-size:15px}.box .wtxt{margin:0}.box .play{margin:0 0 12px}
 .sect .inl{font-size:15px}.sbr{display:flex;gap:24px}.lnk{display:flex;justify-content:center;gap:24px;font-size:15px;margin:16px 0}
-.dm{color:#bdbdbd;margin:0}.lvl{display:flex;align-items:center;justify-content:center;gap:4px;height:72px;margin:0 0 24px}.lvl i{width:4px;height:8%;border-radius:2px;background:#fff}
-.recc{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;width:100%;font-size:15px}.recc span{display:flex;flex-direction:column;align-items:center;gap:8px}.recs{width:56px;height:56px;margin-bottom:16px;border-radius:28px;border:0;background:#3a3a3a;color:#fff;display:grid;place-items:center}
-.ld{font-size:17px}.lnote{font-size:15px;color:#d0d0d0;margin:12px 0}.lf{display:flex;justify-content:space-between;align-items:center;width:100%}.lo{border:0;background:none;color:#fff;min-height:44px;padding:0 16px}
-.la{background:#161616!important}.lah{display:flex;justify-content:space-between;font-size:13px}.lat{display:block;width:100%;border:0;background:none;color:#fff;text-align:left;padding:8px 0 12px;font-size:15px}.lat span{display:block}.lab2{display:flex;gap:8px}.lab2 button{border:1px solid #8c8c8c;background:none;color:#fff;border-radius:22px;min-height:44px;padding:0 24px;font-size:15px;font-weight:600}.lab2 .lap{background:#fff;color:#161616;border-color:#fff}
+.dm{color:rgba(244,241,255,.75);margin:0}.lvl{display:flex;align-items:center;justify-content:center;gap:4px;height:72px;margin:0 0 24px}.lvl i{width:4px;height:8%;border-radius:2px;background:#fff}
+.recc{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;width:100%;font-size:15px}.recc span{display:flex;flex-direction:column;align-items:center;gap:8px}.recs{width:56px;height:56px;margin-bottom:16px;border-radius:28px;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.ld{font-size:17px}.lnote{font-size:15px;color:rgba(244,241,255,.75);margin:12px 0}.lf{display:flex;justify-content:space-between;align-items:center;width:100%}.lo{border:0;background:none;color:#fff;min-height:44px;padding:0 16px}
+.la{background:#13131c!important}.lah{display:flex;justify-content:space-between;font-size:13px}.lat{display:block;width:100%;border:0;background:none;color:#fff;text-align:left;padding:8px 0 12px;font-size:15px}.lat span{display:block}.lab2{display:flex;gap:8px}.lab2 button{border:1px solid #8c8c8c;background:none;color:#fff;border-radius:22px;min-height:44px;padding:0 24px;font-size:15px;font-weight:600}.lab2 .lap{background:#fff;color:#161616;border-color:#fff}
 @media(prefers-reduced-motion:no-preference){.lvl i{transition:height .2s}}
 .trip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}.trip small{white-space:nowrap}
 .dl{display:flex;justify-content:space-between;gap:16px;margin-top:4px}.sect>.chip{margin:0 0 4px}
@@ -215,7 +223,7 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 @media(max-height:700px){.pad{grid-template-columns:repeat(3,60px);gap:8px 24px}.pad button{height:60px}}
 /* The iPhone's own notification question, drawn in the middle of the screen */
 #ov.c{justify-content:center;align-items:center}
-.alert{position:relative;width:270px;background:light-dark(#f2f2f2,#2b2b2b);border-radius:14px;text-align:center;overflow:hidden}
+.alert{position:relative;width:270px;background:light-dark(#f2eee6,#262636);border-radius:14px;text-align:center;overflow:hidden}
 .alert b{display:block;padding:20px 16px 4px;font-size:17px;line-height:1.3}
 .alert p{font-size:13px;padding:0 16px 16px;margin:0}
 .alb{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
@@ -229,11 +237,11 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 /* Prayer guide: one dot a day, filled once prayed */
 .dots{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 16px}.dots i{width:8px;height:8px;border-radius:4px;background:var(--line)}.dots i.on{background:var(--pri)}.dots i.now{background:var(--bg);box-shadow:0 0 0 2px var(--pri)}
 /* Listening mix: the line now playing, then every line */
-.mxnow{background:var(--hero);border:1px solid var(--line);border-radius:22px;padding:16px;margin:16px 0 0}.mxnow .play{margin:0 0 12px;padding:0}.mxnow .small{margin:0 0 8px}.mxa{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.mxnow{background:var(--hero);border:0;border-radius:22px;padding:16px;margin:16px 0 0}.mxnow .play{margin:0 0 12px;padding:0}.mxnow .small{margin:0 0 8px}.mxa{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .play .ib{flex:none;margin-right:-8px}.mxl{margin:8px 0 0}.mxl .line{width:calc(100% + 16px);margin:0 -8px 4px}.mxl .small{display:block;font-family:var(--uf);margin-top:4px}
-/* Pages and posters are pictures of paper, scaled down to fit the phone. Their type follows the print, not the app's sizes. Grays only, like the rest of this test. */
-.art{--bg:#fafafa;--ink:#1b1b1b;--muted:#5f5f5f;--ctl:#858585;--line:#d3d3d3;background:var(--bg);color:var(--ink);aspect-ratio:3/4;width:100%;max-width:340px;margin:16px auto;padding:28px 24px 20px;display:flex;flex-direction:column;font-family:var(--vf);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.12)}
-.art.dark{--bg:#161616;--ink:#ececec;--muted:#a6a6a6;--ctl:#7a7a7a;--line:#383838}
+/* Pages and posters are pictures of paper, scaled down to fit the phone. Their type follows the print, not the app's sizes. Warm paper and indigo-black ink, as in the app. */
+.art{--bg:#faf8f4;--ink:#1e1c2a;--muted:#6a6677;--ctl:#aaa397;--line:#e3ddd1;background:var(--bg);color:var(--ink);aspect-ratio:3/4;width:100%;max-width:340px;margin:16px auto;padding:28px 24px 20px;display:flex;flex-direction:column;font-family:var(--vf);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.12)}
+.art.dark{--bg:#13131c;--ink:#edebf3;--muted:#a29fb3;--ctl:#57556b;--line:#2d2c3d}
 .art .ah{text-align:center}.art .ak{display:block;font:600 9px/1.3 var(--uf);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}.art .atit{font-size:22px;line-height:1.15;margin:6px 0 2px}.art .ay{display:block;font-size:11px;font-style:italic;color:var(--muted)}
 .art .af{margin-top:auto;padding-top:12px;text-align:center;font-size:9.5px;line-height:1.4;color:var(--muted)}.art .af p{margin:0}
 .art .tline{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin:12px 0 0;position:relative}
@@ -260,10 +268,34 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .ribbon .lg{justify-content:flex-start}.press .tline{flex:none;margin:auto 0}
 .art .ah+.ls p{font-size:15px;margin:16px 0 4px}.art .ah+.ls .by{font-size:10px}
 
+/* Tab screens (Today, Words, Story, You) have no bar above, so their large title starts where a bar would end, as on iPhone */
+#view>.scr:first-child>.hd:first-child{margin-top:32px}
+/* A verse opened under a Discern question reads as Scripture, in the words' serif */
+.w.vq{font-size:17px;line-height:1.5;margin:8px 0 12px}
+
+/* The gray look: the test build as it was before design A, grays only and system fonts.
+   It overrides tokens and the few rules that changed, so every screen works in both looks. */
+:root[data-look=gray]{--vf:"New York",ui-serif,Georgia,serif;--page:light-dark(#cfcfcf,#090909);--bg:light-dark(#fff,#151515);--soft:light-dark(#f2f2f2,#212121);--ink:light-dark(#1b1b1b,#ececec);--muted:light-dark(#5f5f5f,#a6a6a6);--line:light-dark(#d3d3d3,#383838);--ctl:light-dark(#858585,#7a7a7a);--pri:light-dark(#2a2a2a,#e9e9e9);--onpri:light-dark(#fff,#121212);--tint:light-dark(#e6e6e6,#2c2c2c);--hero:light-dark(#f2f2f2,#212121);--rec:light-dark(#c62828,#ff6b6b);--blue:var(--ink);--gold:var(--ink);--green:var(--ink);--night:#1b1b1b;--shade:rgba(0,0,0,.45)}
+[data-look=gray] h1.big{font-family:var(--uf);font-weight:700;letter-spacing:-.015em}
+[data-look=gray] .welc h1{font:700 32px/1.15 var(--uf)}
+[data-look=gray] .tabs .recb i{background:var(--pri);outline-color:var(--pri)}
+[data-look=gray] .st{color:var(--pri)}[data-look=gray] .st.s,[data-look=gray] .st.n{color:var(--muted)}[data-look=gray] .st::before{display:none}[data-look=gray] .st:has(svg){color:var(--ink)}
+[data-look=gray] .hero,[data-look=gray] .mxnow{border:1px solid var(--line)!important}
+[data-look=gray] .line.hl{background:none;text-decoration:underline;text-decoration-color:var(--pri);text-decoration-thickness:3px;text-underline-offset:5px}[data-look=gray] .line.hl.now{background:var(--tint);box-shadow:none}
+[data-look=gray] .tag.fav{background:var(--tint);color:var(--pri)}
+[data-look=gray] .plan.best{border-color:var(--ink)}
+[data-look=gray] .sheet{background:light-dark(#fff,#1e1e1e)}[data-look=gray] .alert{background:light-dark(#f2f2f2,#2b2b2b)}
+[data-look=gray] .dark{color:#fff}[data-look=gray] .stopb i{background:#fff}[data-look=gray] .recs{background:#3a3a3a}[data-look=gray] .dm{color:#bdbdbd}[data-look=gray] .lnote{color:#d0d0d0}[data-look=gray] .la{background:#161616!important}
+[data-look=gray] .art{--bg:#fafafa;--ink:#1b1b1b;--muted:#5f5f5f;--ctl:#858585;--line:#d3d3d3}[data-look=gray] .art.dark{--bg:#161616;--ink:#ececec;--muted:#a6a6a6;--ctl:#7a7a7a;--line:#383838}
+.logo.lgg{display:none}[data-look=gray] .logo.lgc{display:none}[data-look=gray] .logo.lgg{display:grid;place-items:center;border-radius:22px;border:2px dashed var(--line);background:var(--soft);color:var(--muted);font-size:15px}
+#side .seg{margin:0 0 12px}
+[data-look=gray] .trip small{opacity:.75}[data-look=gray] #view>.scr:first-child>.hd:first-child{margin-top:12px}
+@media(max-height:700px){#view>.scr:first-child>.hd:first-child{margin-top:16px}}
+
 </style></head><body>
 <div id="bar"><span>Test version</span><button data-a="comment">Comment</button><button data-a="tools">Tools</button></div>
 <div id="stage"><div id="phone"><div id="view"></div><div id="toast" hidden role="status"><span id="tm"></span><button id="tu" data-a="undo" hidden>Undo</button></div><div id="ov" hidden></div></div>
-<div id="side"><h2>My Prophetic Words: test</h2><p>Recording, importing, AI and payments are pretend. The sample words are made up, except the example by Lana Vawser.</p><button class="btn pri" data-a="comment">Leave a comment</button><button class="btn" data-a="tools">Test tools</button><p style="margin:14px 0 4px"><b>Jump to a screen</b></p><div class="scl" id="scl"></div></div></div>
+<div id="side"><h2>My Prophetic Words: test</h2><div class="seg" role="group" aria-label="Look"><button data-a="lookset" data-v="color">Color</button><button data-a="lookset" data-v="gray">Gray</button></div><p>Recording, importing, AI and payments are pretend. The sample words are made up, except the example by Lana Vawser.</p><button class="btn pri" data-a="comment">Leave a comment</button><button class="btn" data-a="tools">Test tools</button><p style="margin:14px 0 4px"><b>Jump to a screen</b></p><div class="scl" id="scl"></div></div></div>
 <script>
 {
 /* Made-up sample words, no real people. The one exception is EXW: a real, published word by Lana Vawser, quoted exactly with its credit. */
@@ -401,12 +433,12 @@ return `<span class=tile><svg viewBox="0 0 28 28" aria-hidden=true>${b||(w.src==
 Never what someone types in the app: no words, notes, prayers, searches or names. A new button value is left out unless it's listed in RV. */
 const SHEET='https://script.google.com/macros/s/AKfycbzyJ3Dn6kCNfukFoMVMnI53zeje8lddI5G_HzTA4pPgDmUOTdgS2HukdZUhGY4aT3F7/exec',HKEY='mpw1-h';
 let H=null,HT=0;if(SHEET)try{H=JSON.parse(localStorage.getItem(HKEY)||'null')}catch(e){}
-const RV=['setst','disc','partset','seg','remf','wf','edk','wrk','whk','ntk','sortset','sect','sepick','permset','imp','drv','dupok','longm','aiok','buy','per','artst','pstst','pstnm','pgsrc'];
+const RV=['lookset','setst','disc','partset','seg','remf','wf','edk','wrk','whk','ntk','sortset','sect','sepick','permset','imp','drv','dupok','longm','aiok','buy','per','artst','pstst','pstnm','pgsrc'];
 const RS={sid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),at:Date.now(),ev:[],path:[],cm:[],more:0};
 const rec=(k,x)=>{if(!SHEET||!H)return;if(RS.ev.length<2500)RS.ev.push({t:Math.round((Date.now()-RS.at)/1000),k,...x});else RS.more++;if(!HT)HT=setTimeout(send,10000)};
 const recScr=c=>{if(!SHEET||!H)return;const n=scrName();if(RS.path[RS.path.length-1]===n)return;RS.path.push(n);rec('screen',{s:c.n})};
 const recTap=b=>{const d=b.dataset,a=d.a,x={a,s:cur().n};if(['go','root','jumpto'].includes(a)&&d.n)x.n=d.n;if(RV.includes(a)&&d.v)x.v=d.v;if((a==='sw'||a==='seg')&&d.k)x.o=d.k.split(':')[0];if(/^(w\d+|ex)$/.test(d.id||''))x.w=d.id;rec('tap',x)};
-const pack=()=>JSON.stringify({sid:RS.sid,tester:H.tester||'',visit:H.n,device:/iPhone|iPad/.test(navigator.userAgent)?'iPhone or iPad':/Android/.test(navigator.userAgent)?'Android':'Computer',size:innerWidth+'×'+innerHeight,started:new Date(RS.at).toISOString(),path:RS.path,comments:RS.cm,events:RS.ev,more:RS.more});
+const pack=()=>JSON.stringify({sid:RS.sid,tester:H.tester||'',look:LOOK,visit:H.n,device:/iPhone|iPad/.test(navigator.userAgent)?'iPhone or iPad':/Android/.test(navigator.userAgent)?'Android':'Computer',size:innerWidth+'×'+innerHeight,started:new Date(RS.at).toISOString(),path:RS.path,comments:RS.cm,events:RS.ev,more:RS.more});
 function send(){clearTimeout(HT);HT=0;return fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:pack()}).then(()=>true,()=>false)}
 const visit=()=>{H.n=(H.n||0)+1;try{localStorage.setItem(HKEY,JSON.stringify(H))}catch(e){}};
 /* Leaving the page sends what's left. A beacon has a size limit, so a long visit falls back to a normal send. */
@@ -568,7 +600,7 @@ const canShow=w=>w&&S.words.includes(w)&&!rest(w)&&!w.aside&&w.kind!=='other'&&!
 /* A word kept on the lock screen for up to 8 hours (a Live Activity on iPhone). It starts with a tap and ends by itself. */
 const LIVEH=8,nowMs=()=>Date.now()+S.day*864e5,clock=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),liveOn=()=>S.live&&nowMs()<S.live.until&&canShow(W(S.live.id))?S.live:null,liveIs=w=>{const l=liveOn();return l&&l.id===w.id?l:null};
 SCR.hstart=()=>({raw:`<div class=scr><h1 class=big style="margin:16px 0 12px">Help test My Prophetic Words</h1><p>An app to keep the prophetic words you’ve been given, pray into them and see what God does. It’s plain gray on purpose: this tests how it works, not how it looks.</p><div class=box><b>What this test records</b><p style="margin:4px 0 8px">The screens you open and what you tap, and any comments you send.</p><b>What it doesn’t record</b><p style="margin:4px 0 0">Anything you type in the app, such as words, notes, prayers and names. They stay on this device.</p></div><label class=f for=hname>Your first name (optional, sent with your test)</label><input type=text id=hname autocomplete=off maxlength=40>${btn('Start','hbegin','pri')}<p class=small>Use it as if it were your own app. Tap Comment at any time to tell us what’s confusing or missing.</p></div>`});
-SCR.welcome=()=>({raw:`<div class=welc><div style="flex:1"></div><div class=logo aria-hidden=true>Logo</div><h1>My Prophetic Words</h1><p class=wl>Remember them, pray them and celebrate what God does.</p><div style="flex:1"></div>${btn('Add my words','go','pri','data-n=first')}<p class=small style="text-align:center;margin:12px 0 0">Your words stay on your phone. No account needed.</p></div>`});
+SCR.welcome=()=>({raw:`<div class=welc><div style="flex:1"></div><div class="logo lgg" aria-hidden=true>Logo</div><svg class="logo lgc" viewBox="0 0 100 100" aria-hidden=true><defs><linearGradient id=lgb x1=0 y1=0 x2=.4 y2=1><stop offset=0 stop-color="#1c1f6b"/><stop offset=1 stop-color="#4a55c9"/></linearGradient><clipPath id=lgc><rect width=100 height=100 rx=22.5 /></clipPath><radialGradient id=lgr cx=50 cy=50 r=70 gradientUnits=userSpaceOnUse><stop offset=0 stop-color="#fff6dc"/><stop offset=.5 stop-color="#fff6dc" stop-opacity=.5 /><stop offset=1 stop-color="#fff6dc" stop-opacity=0 /></radialGradient></defs><g clip-path="url(#lgc)"><rect width=100 height=100 fill="url(#lgb)"/><path d="M50 50L119.4 40.6L119.4 59.4ZM50 50L116.6 71.6L108.4 88.6ZM50 50L100.6 98.4L85.9 110.1ZM50 50L74.6 115.5L56.3 119.7ZM50 50L43.7 119.7L25.4 115.5ZM50 50L14.1 110.1L-0.6 98.4ZM50 50L-8.4 88.6L-16.6 71.6ZM50 50L-19.4 59.4L-19.4 40.6ZM50 50L-16.6 28.4L-8.4 11.4ZM50 50L-0.6 1.6L14.1 -10.1ZM50 50L25.4 -15.5L43.7 -19.7ZM50 50L56.3 -19.7L74.6 -15.5ZM50 50L85.9 -10.1L100.6 1.6ZM50 50L108.4 11.4L116.6 28.4Z" fill="url(#lgr)"/><g transform="translate(50 54) scale(.82) translate(-50 -56)"><path d="M26 30h48a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H44l-12 10v-10h-6a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10z" fill="#fff"/><path d="M50 38v26M40 47h20" stroke="#2f3592" stroke-width="6.5" stroke-linecap="round"/></g></g></svg><h1>My Prophetic Words</h1><p class=wl>Remember them, pray them and celebrate what God does.</p><div style="flex:1"></div>${btn('Add my words','go','pri','data-n=first')}<p class=small style="text-align:center;margin:12px 0 0">Your words stay on your phone. No account needed.</p></div>`});
 SCR.first=()=>({t:'',body:`<h1 class=big>Bring in your first words</h1><p class=muted style="margin-top:8px">Start with whatever is easiest. You can add the rest later.</p><p>${why('keep')}</p>${btn(I.inn+'Import recordings and files','go','pri','data-n=where')}${row('Photos of a notebook','Turn a page into text','imp','data-v=photos',I.cam)}${row('Write or paste','A word someone typed or texted you','go','data-n=write',I.pen)}${row('Record','Someone is about to pray for you','go','data-n=rec',I.mic)}${btn('See an example word first','look','ghost')}`});
 SCR.wb=()=>({t:'',body:`<h1 class=big style="margin-top:12px">Welcome back</h1><p class=muted style="margin-top:8px">We found your words from your other phone.</p><div class=box><b>Backup found</b><p class=small style="margin:4px 0 0">12 words, saved yesterday. Your Apple Account can unlock it.</p></div>${btn('Bring back my words','fill','pri')}${btn('Type my recovery code instead','tst','','data-m="In the real app you would type your code here."')}${btn('Start fresh instead','root','ghost','data-n=welcome')}<p class=small>The app checks for a backup the first time it opens. If there’s none, it shows the welcome screen.</p>`});
 SCR.safe=()=>({t:'',body:`<h1 class=big style="margin-top:12px">Your first ${real().length>1?'words are':'word is'} in</h1><p class=w style="margin:12px 0 16px">Now you can come back to ${real().length>1?'them, pray them':'it, pray it'} and celebrate what God does.</p>${swr('Send me a word','A notification with one of your words',S.notif,'notif')}${S.notif?F.rmo?`<div class=remp>${remPick()}</div>`:`<div class=sumr><b>${remSum()}</b><button class=inl data-a=remopen aria-label="Change when">Change</button></div>`:''}${S.notif?noteOff():''}${swr('Lock with Face ID','Your iPhone passcode works too, if Face ID doesn’t',S.lock,'lock')}`,foot:`<div class=foot>${btn('Continue','safeok','pri')}</div>`});
@@ -634,7 +666,7 @@ SCR.word=p=>{const w=W(p.id);if(!w)return {t:'Word',body:'<p>This word is no lon
 const notes=[...Object.entries(w.disc).filter(([,x])=>x.a||x.n).map(([i,x])=>['Discern'+(x.a?' · '+x.a:''),DISCERN[i][0],x.n||'']),...REFLECT.map((q,i)=>w.refl[i]?['Reflection',q,w.refl[i]]:0),...(w.notes||[]).map((x,i)=>[x.l===undefined?'Note':'Note on “'+esc(cutTo(w.lines[x.l]||'',32))+'”',fd(x.at),x.t,'notes',i]),...w.prayers.map((x,i)=>['Prayer',fd(x.at),x.t,'prayers',i]),...(w.cs||[]).map((x,i)=>['Counsel · '+esc(x.n||'A friend or mentor'),x.at?fd(x.at):'',x.t,'cs',i])].filter(Boolean);
 const ask=!w.who&&w.kind==='word'&&!w.ex&&!w.busy;
 let h=`<h1 class=big style="margin-top:4px">${esc(w.title)}</h1><p class=meta>${ask?`<button class=inl data-a=who data-id="${id}">Add who gave it</button> · `:''}${w.date||w.busy?'':`<button class=inl data-a=when data-id="${id}">Add when it was given</button> · `}${esc([ask?'':whoOf(w),w.date&&fd(w.date),w.place].filter(Boolean).join(' · '))}</p>`.replace(/ · <\/p>$/,'</p>');
-const tags=[w.fav?'Favorite':'',w.aside?'Archived':'',w.kind!=='word'?KIND[w.kind]:'',w.priv?'Private from AI':'',w.ex?'Example':''].filter(Boolean);if(tags.length)h+=`<p style="display:flex;gap:8px;flex-wrap:wrap">${tags.map(x=>`<span class=tag>${x}</span>`).join('')}</p>`;
+const tags=[w.fav?'Favorite':'',w.aside?'Archived':'',w.kind!=='word'?KIND[w.kind]:'',w.priv?'Private from AI':'',w.ex?'Example':''].filter(Boolean);if(tags.length)h+=`<p style="display:flex;gap:8px;flex-wrap:wrap">${tags.map(x=>`<span class="tag${x==='Favorite'?' fav':''}">${x}</span>`).join('')}</p>`;
 {const l=liveIs(w);if(l)h+=`<div class=lvs><span class=g>On your lock screen until ${clock(l.until)}</span><button class=inl data-a=go data-n=lock>See it</button><button class=inl data-a=livestop>Stop</button></div>`}
 if(w.busy)h+=`<div class=box><b>Turning into text on your phone…</b><p class=small style="margin:4px 0 0">Nothing is sent anywhere. You can put your phone away.</p></div>`;
 else{
@@ -674,7 +706,7 @@ const partsB=id=>`<div class=pw>${btn('Look at it part by part','go','','data-n=
 const NOASK='I haven’t asked yet',doubt=w=>Object.values(w.disc).some(x=>x.a==='No'||x.a==='Not sure');
 const discEnd=w=>{const mk=(w.uns||[]).length+(w.cut||[]).length;if(['Unfolding','Fulfilled'].includes(w.st))return '';
 return `<h2 class=sec id=dec style="margin-bottom:0">What would you like to do with it?</h2><p style="margin:4px 0 4px">${why('pray,shelf,notme','Why these choices?')}</p>${[['Praying about it','Pray about it',mk?'Keep the good parts and bring them to God':doubt(w)?'Keep bringing it to God before you decide':'It sits right with you, so bring it to God'],['On the shelf','On the shelf','Not sure about it yet. Come back to it later'],['Not for me','Not for me','You’ve weighed it and don’t receive it']].map(([k,l,s])=>`<button class="row ${w.st===k?'on':''}" data-a=setst data-id="${esc(w.id)}" data-v="${k}" aria-pressed=${w.st===k}><span class=g><b>${l}</b><span class=small>${s}</span></span><span class=ck>${w.st===k?'✓':''}</span></button>`).join('')}`};
-SCR.discern=p=>{const w=W(p.id),id=esc(w.id);return {t:'Discern',body:`<div class=box>${player(w)}${wtxt(w,2)}</div><p>“${V['1 Thessalonians 5:21']}” <span class=small>1 Thessalonians 5:21</span></p><p class=muted>Testing a word isn’t doubting God, or the person who gave it to you.</p><p>${why('test')}</p>${DISCERN.map(([q,r],i)=>{const x=w.disc[i]||{},vo=F.dv===w.id+i;return `<div class=sect><b>${i+1}. ${q}</b><div class=seg>${['Yes','Not sure','No'].map(a=>`<button class="${x.a===a?'on':''}" aria-pressed=${x.a===a} data-a=disc data-id="${id}" data-i=${i} data-v="${a}">${a}</button>`).join('')}</div>${i===4?`<button class="chip ${x.a===NOASK?'on':''}" aria-pressed=${x.a===NOASK} data-a=disc data-id="${id}" data-i=4 data-v="${NOASK}">${NOASK}</button>${x.a===NOASK?btn('Ask a friend or mentor','go','','data-n=mentor data-id="'+id+'"'):''}`:''}<div class=dl><button class=inl data-a=dverse data-id="${id}" data-i=${i} aria-expanded=${vo}>${r}</button>${x.n||F.dn===w.id+i?'':`<button class=inl data-a=dnote data-id="${id}" data-i=${i} aria-label="Add a note to question ${i+1}">Add a note</button>`}</div>${vo?`<p class=small style="margin:4px 0 8px">${esc(V[r])}</p>`:''}${x.n||F.dn===w.id+i?`<input type=text data-in="dn:${id}:${i}" value="${esc(x.n||'')}" placeholder="Your note" aria-label="Your note on question ${i+1}">`:''}</div>`}).join('')}${doubt(w)?`<div class=box style="margin-top:24px"><b>Is it just part of it?</b><p class=small style="margin:4px 0 0">You can keep what is good and leave the rest.</p>${partsB(id)}</div>`:partsB(id)}${discEnd(w)}<p class=muted style="margin-top:16px">Not sure? Talk it over with someone you trust before making a big decision.</p>`,foot:`<div class=foot>${w.st==='New'?btn('Decide what to do ›','discgo','pri'):btn('Done','back','pri')}${btn('Reflection questions next','swap','ghost','data-n=reflect data-id="'+id+'"')}</div>`}};
+SCR.discern=p=>{const w=W(p.id),id=esc(w.id);return {t:'Discern',body:`<div class=box>${player(w)}${wtxt(w,2)}</div><p>“${V['1 Thessalonians 5:21']}” <span class=small>1 Thessalonians 5:21</span></p><p class=muted>Testing a word isn’t doubting God, or the person who gave it to you.</p><p>${why('test')}</p>${DISCERN.map(([q,r],i)=>{const x=w.disc[i]||{},vo=F.dv===w.id+i;return `<div class=sect><b>${i+1}. ${q}</b><div class=seg>${['Yes','Not sure','No'].map(a=>`<button class="${x.a===a?'on':''}" aria-pressed=${x.a===a} data-a=disc data-id="${id}" data-i=${i} data-v="${a}">${a}</button>`).join('')}</div>${i===4?`<button class="chip ${x.a===NOASK?'on':''}" aria-pressed=${x.a===NOASK} data-a=disc data-id="${id}" data-i=4 data-v="${NOASK}">${NOASK}</button>${x.a===NOASK?btn('Ask a friend or mentor','go','','data-n=mentor data-id="'+id+'"'):''}`:''}<div class=dl><button class=inl data-a=dverse data-id="${id}" data-i=${i} aria-expanded=${vo}>${r}</button>${x.n||F.dn===w.id+i?'':`<button class=inl data-a=dnote data-id="${id}" data-i=${i} aria-label="Add a note to question ${i+1}">Add a note</button>`}</div>${vo?`<p class="w vq">${esc(V[r])}</p>`:''}${x.n||F.dn===w.id+i?`<input type=text data-in="dn:${id}:${i}" value="${esc(x.n||'')}" placeholder="Your note" aria-label="Your note on question ${i+1}">`:''}</div>`}).join('')}${doubt(w)?`<div class=box style="margin-top:24px"><b>Is it just part of it?</b><p class=small style="margin:4px 0 0">You can keep what is good and leave the rest.</p>${partsB(id)}</div>`:partsB(id)}${discEnd(w)}<p class=muted style="margin-top:16px">Not sure? Talk it over with someone you trust before making a big decision.</p>`,foot:`<div class=foot>${w.st==='New'?btn('Decide what to do ›','discgo','pri'):btn('Done','back','pri')}${btn('Reflection questions next','swap','ghost','data-n=reflect data-id="'+id+'"')}</div>`}};
 SCR.parts=p=>{const w=W(p.id),u=(w.uns||[]).length,c=(w.cut||[]).length;return {t:'Part by part',body:`<h1 class=big>Which parts are you unsure about?</h1><p class=muted style="margin:8px 0">Tap only those lines. Everything else is kept.</p><div class=full>${w.lines.map((l,i)=>`<button class="line ${isCut(w,i)?'cut':''}" aria-haspopup=dialog data-a=partm data-id="${esc(w.id)}" data-i=${i}>${isCut(w,i)?`<span class=vh>Crossed out: </span><s>${esc(l)}</s>`:isUns(w,i)?`<span class=vh>Not sure yet: </span>${esc(l)}<span class=qm aria-hidden=true>?</span>`:esc(l)}</button>`).join('')}</div><p class=small role=status style="margin:8px 0 0">${u||c?[u?pl(u,'line')+' not sure yet':'',c?pl(c,'line')+' crossed out':''].filter(Boolean).join(', ')+'.':'Nothing marked.'}</p><p class=muted style="margin-top:16px">A part can be hard to hear and still be from God. Pray before you cross it out.</p>`,foot:`<div class=foot>${btn('Done','back','pri')}</div>`}};
 /* Sharing. Only what is switched on goes out; prayers never do. A gap shows as … so nobody takes part of a word for all of it. A credited word always goes whole, with its credit. */
 const shareOn=(w,i)=>w.credit||((!F.sh.hl||w.hl.includes(i))&&(F.sh.cut||!isCut(w,i)));
@@ -978,8 +1010,15 @@ ywed:()=>sheet(`<h3>Lines for ${S.yw.y}</h3><p class=muted>Up to 5. ${S.yw.picks
 mwch:()=>sheet(`<h3>Which word?</h3><p class=muted>Then choose one line from it.</p>${up().filter(w=>w.kind!=='other'&&!w.ex&&!w.busy&&w.lines.length).map(w=>row(esc(w.title),whoWhen(w),'mww',`data-id="${esc(w.id)}"`)).join('')}`),
 mww:id=>{const w=W(id);sheet(`<h3>Which line?</h3><p class=small>${esc(w.title)}</p>${w.lines.map((l,i)=>held(w,i)?'':`<button class=line data-a=mwset data-id="${esc(id)}" data-i=${i}>${esc(l)}</button>`).join('')}${btn('Back','mwch','ghost')}`)},
 jump:()=>sheet(`<h3>Jump to any screen</h3>${scl()}`),
-tools:()=>sheet(`<h3>Test tools</h3>${row('Jump to any screen',`All ${SCREENS.length} screens`,'jump')}${row('Fill the app','As if you’d used it for a year','fill')}${row('Show the lock screen','With the widget and a reminder','go','data-n=lock')}${row('Pretend a day has passed','','day')}${row('Pretend it’s the 1st of next month','For this month’s page','mon1')}${row('Pretend the app crashed while recording','','crash')}${row('Pretend this is a new phone with a backup','Opens the app for the first time','newphone')}${swr('Pretend I have '+PN,'',S.plus,'plus')}${swr('Pretend I have Cloud Backup','',S.sync,'sync')}${swr('Pretend there’s no internet','',S.off,'off')}${swr('Pretend the microphone is off','',S.nomic,'nomic')}${swr('Pretend notifications are off','',S.nonot,'nonot')}${row('Pretend a photo can’t be read','','badpic')}${row('Pretend a recording can’t become text','','norec')}${btn('Start again from the beginning','reset','red')}`)
+tools:()=>sheet(`<h3>Test tools</h3><p class=f>Look</p>${lookSeg()}${row('Jump to any screen',`All ${SCREENS.length} screens`,'jump')}${row('Fill the app','As if you’d used it for a year','fill')}${row('Show the lock screen','With the widget and a reminder','go','data-n=lock')}${row('Pretend a day has passed','','day')}${row('Pretend it’s the 1st of next month','For this month’s page','mon1')}${row('Pretend the app crashed while recording','','crash')}${row('Pretend this is a new phone with a backup','Opens the app for the first time','newphone')}${swr('Pretend I have '+PN,'',S.plus,'plus')}${swr('Pretend I have Cloud Backup','',S.sync,'sync')}${swr('Pretend there’s no internet','',S.off,'off')}${swr('Pretend the microphone is off','',S.nomic,'nomic')}${swr('Pretend notifications are off','',S.nonot,'nonot')}${row('Pretend a photo can’t be read','','badpic')}${row('Pretend a recording can’t become text','','norec')}${btn('Start again from the beginning','reset','red')}`)
 };
+/* Two looks: color (design A) and the gray test build. The build sets the default; #gray or #color at the end of the address picks one. */
+let LOOK='color';
+const lookSeg=()=>`<div class=seg>${[['color','Color'],['gray','Gray']].map(([v,n])=>`<button data-a=lookset data-v=${v} class="${LOOK===v?'on':''}" aria-pressed=${LOOK===v}>${n}</button>`).join('')}</div>`;
+const setLook=v=>{LOOK=v==='gray'?'gray':'color';document.documentElement.dataset.look=LOOK;document.querySelectorAll('[data-a=lookset]').forEach(b=>{const on=b.dataset.v===LOOK;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
+const hashLook=()=>/^#(gray|color)$/.test(location.hash)?location.hash.slice(1):'';
+setLook(hashLook()||document.documentElement.dataset.look);
+addEventListener('hashchange',()=>{const v=hashLook();if(v)setLook(v)});
 const scl=()=>`<div class=scl>${SCREENS.map(([c,n,l])=>row(`<span class=muted style="display:inline-block;width:38px;font-weight:400">${c}</span>${l}`,'','jumpto',`data-n="${n}"`,'','')).join('')}</div>`;
 const scrName=()=>{const c=cur().n,x=SCREENS.find(s=>s[1]===c);return x?x[0]+' '+x[2]:c};
 function fill(){const ids=SAMPLES.filter(s=>!s.x).map(s=>s.id);S.rem.ann=true;ids.forEach(id=>addW(sample(id)));S.imp=null;S.ai='on';S.sm=['w1','w2'];S.done=S.safe=S.notif=true;const u=(id,o)=>Object.assign(W(id),o);
@@ -991,6 +1030,7 @@ u('w3',{st:'Praying about it',seen:true,fav:true,disc:{0:{a:'Yes'},1:{a:'Yes'}},
 const topScr=()=>{const n=$('.scr');if(n)n.scrollTop=0},rvTick=(k,i)=>{const a=S.rev[k]||(k==='rf'?real().filter(w=>!rest(w)&&w.fav).map(w=>w.id):[]);S.rev[k]=a.includes(i)?a.filter(x=>x!==i):[...a,i];R()};
 /* actions */
 const A={
+lookset:e=>{setLook(e.dataset.v);location.hash=LOOK},
 hbegin:()=>{H={tester:($('#hname').value||'').trim()};visit();nav=[{n:S.done?'home':'welcome'}];R();send()},
 go:e=>{const d=e.dataset;if(d.to)openAt(d.to);const fq=(F.q||'').trim();if(cur().n==='search'&&d.n==='word'&&fq)S.recent=[fq,...(S.recent||[]).filter(x=>x.toLowerCase()!==fq.toLowerCase())].slice(0,5);if(d.n==='search')F.q='';if(d.n==='rec')F.rl=d.k==='lock';if(cur().n==='review'&&!S.rev.s&&d.n==='word')S.rev.rr=[...new Set([...(S.rev.rr||[]),d.id])];go(d.n,{id:d.id,k:d.k});if(d.n==='search'){const x=$('#q');if(x)x.focus()}},root:e=>{if(F.wf==='Archive')F.wf='All';root(e.dataset.n)},back:()=>{if(cur().n==='review'&&S.rev.s){S.rev.s--;R();topScr()}else back()},closeov:()=>{if($('#ov .alert'))return;if($('[data-in=whon]')){A.whoset({dataset:{v:'*no'}});return}if($('[data-a=whensave]')){const a=F.wh.after;F.wh=null;closeOv();a();return}closeOv();R()},swap:e=>rep(e.dataset.n,{id:e.dataset.id}),
 undo:()=>{const f=undoFn;hideT();if(f)f()},tst:e=>{closeOv();toast(e.dataset.m)},
